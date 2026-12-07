@@ -42,3 +42,43 @@ plt.show()
 #Top Region is south with $60,5454.95; also shown in chart.
 
 print('exercise 2:')
+
+df["order_date"] = pd.to_datetime(df["order_date"])
+df["month"] = df["order_date"].dt.month
+
+monthly_revenue = (
+    df.groupby("month")["revenue"]
+    .sum()
+    .reindex(range(1, 13), fill_value=0)
+)
+
+plt.figure(figsize=(10, 5))
+plt.plot(
+    monthly_revenue.index,
+    monthly_revenue.values,
+    marker='o',
+    color='olive'
+)
+
+plt.xticks(range(1,13))
+plt.title('Monthly Revenue Trend')
+plt.xlabel('Month')
+plt.ylabel('Total Revenue ($)')
+plt.tight_layout()
+plt.savefig('charts/q2_monthly_revenue_trend.png')
+plt.show()
+
+average_monthly_revenue = monthly_revenue.mean()
+peak_month = monthly_revenue.idxmax()
+peak_revenue = monthly_revenue.max()
+
+percentage_above_average = (
+    (peak_revenue - average_monthly_revenue)
+    / average_monthly_revenue
+) * 100
+
+print(
+    f"Month {peak_month} was the peak month, with revenue "
+    f"${peak_revenue:,.2f}, which is {percentage_above_average:.2f}% "
+    f"above the monthly average."
+)
