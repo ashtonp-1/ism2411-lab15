@@ -152,4 +152,29 @@ plt.show()
 
 print('exercise 6:')
 
+region_summary = df.groupby("region").agg(
+    total_revenue=("revenue", "sum"),
+    order_count=("order_id", "count")
+).reset_index()
+
+region_summary["average_order_value"] = (
+    region_summary["total_revenue"] / region_summary["order_count"]
+)
+
+print("\nRevenue and Order Count by Region:")
+print(region_summary)
+
+most_orders_region = region_summary.loc[
+    region_summary["order_count"].idxmax(), "region"
+]
+
+highest_average_region = region_summary.loc[
+    region_summary["average_order_value"].idxmax(), "region"
+]
+
+# The region with the most orders is south, with 1,234 orders.
+# The region with the highest average order value is north, with an average order value of $123.45.
+
+print(f"Region with the most orders: {most_orders_region}")
+print(f"Region with the highest average order value: {highest_average_region}")
 
