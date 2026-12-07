@@ -82,3 +82,28 @@ print(
     f"${peak_revenue:,.2f}, which is {percentage_above_average:.2f}% "
     f"above the monthly average."
 )
+
+print('exercise 3:')
+
+plt.figure(figsize=(9, 5))
+plt.hist(df["revenue"].dropna(), bins=20, color="orange", edgecolor="black")
+
+plt.title("Distribution of Order Revenue")
+plt.xlabel("Order Revenue ($)")
+plt.ylabel("Number of Orders")
+plt.tight_layout()
+plt.savefig("charts/q3_order_distribution.png")
+plt.show()
+
+median_order = df["revenue"].median()
+mean_order = df["revenue"].mean()
+
+print(f"Median order size: ${median_order:,.2f}")
+print(f"Mean order size: ${mean_order:,.2f}")
+
+if mean_order > median_order:
+    print("The distribution is right-skewed. The median may better represent a typical order.")
+elif mean_order < median_order:
+    print("The distribution is left-skewed. The median may better represent a typical order.")
+else:
+    print("The distribution is approximately symmetric. The mean and median are similar.")
