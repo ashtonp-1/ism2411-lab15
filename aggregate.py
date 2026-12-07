@@ -131,3 +131,25 @@ plt.xticks(rotation=30, ha="right")
 plt.tight_layout()
 plt.savefig("charts/q4_custom.png")
 plt.show()
+
+print('exercise 5:')
+
+plt.figure(figsize=(9, 5))
+sns.barplot(
+    data=revenue_by_region,
+    x="region",
+    y="revenue",
+    color="cornflowerblue"
+)
+
+plt.title("Total Revenue by Region (Seaborn)")
+plt.xlabel("Region")
+plt.ylabel("Total Revenue ($)")
+plt.tight_layout()
+plt.show()
+
+# Seaborn automatically provides a chart style and requires less formatting usually. 
+
+print('exercise 6:')
+
+
