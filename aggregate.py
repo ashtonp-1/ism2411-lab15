@@ -107,3 +107,27 @@ elif mean_order < median_order:
     print("The distribution is left-skewed. The median may better represent a typical order.")
 else:
     print("The distribution is approximately symmetric. The mean and median are similar.")
+
+print('exercise 4:')
+# Which product category generates the most revenue?
+category_revenue = (
+    df.groupby("product_category")["revenue"]
+    .sum()
+    .reset_index()
+    .sort_values("revenue", ascending=False)
+)
+
+plt.figure(figsize=(10, 5))
+plt.bar(
+    category_revenue["product_category"],
+    category_revenue["revenue"],
+    color="mediumpurple"
+)
+
+plt.title("Total Revenue by Product Category")
+plt.xlabel("Product Category")
+plt.ylabel("Total Revenue ($)")
+plt.xticks(rotation=30, ha="right")
+plt.tight_layout()
+plt.savefig("charts/q4_custom.png")
+plt.show()
