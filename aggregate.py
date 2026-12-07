@@ -14,7 +14,7 @@ print('self reflection:')
 #3.
 
 print('exercise 1:')
-
+#question: which region generates the most revenue?
 revenue_by_region = (
     df.groupby('region')['revenue']
     .sum()
@@ -42,7 +42,7 @@ plt.show()
 #Top Region is south with $60,5454.95; also shown in chart.
 
 print('exercise 2:')
-
+#qestion: which month has the highest revenue
 df["order_date"] = pd.to_datetime(df["order_date"])
 df["month"] = df["order_date"].dt.month
 
@@ -84,7 +84,7 @@ print(
 )
 
 print('exercise 3:')
-
+#question: what is the distribution of order revenue? Is it skewed?
 plt.figure(figsize=(9, 5))
 plt.hist(df["revenue"].dropna(), bins=20, color="orange", edgecolor="black")
 
@@ -133,7 +133,7 @@ plt.savefig("charts/q4_custom.png")
 plt.show()
 
 print('exercise 5:')
-
+#replacing q1 chart with seaborn chart
 plt.figure(figsize=(9, 5))
 sns.barplot(
     data=revenue_by_region,
@@ -151,7 +151,7 @@ plt.show()
 # Seaborn automatically provides a chart style and requires less formatting usually. 
 
 print('exercise 6:')
-
+#question: what is the average order average by region and which region has the most orders.
 region_summary = df.groupby("region").agg(
     total_revenue=("revenue", "sum"),
     order_count=("order_id", "count")
