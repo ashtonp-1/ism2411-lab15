@@ -7,11 +7,13 @@ df = pd.read_csv('data/clean_sales.csv')
 
 print('self reflection:')
 
-#1.
+#1. I think as long as they arnt bricks and can read they should be able to figure out the charts.
 
-#2.
+#2.Q1: The region of [region] generated $[amount] in revenue, the highest of all regions.
+#Q2: [month] had the highest revenue at $[amount], which was [percentage]% above the monthly average.
+#Q3: The average order revenue was $[mean], while the median order revenue was $[median].
 
-#3.
+#3. I think the most difficult part was working with matplotlib. Comparired to seaborn it requires at lot more work to get the same chart. Along with that it's also my first time working with this import so it might just be an experiance thing.
 
 print('exercise 1:')
 #question: which region generates the most revenue?
